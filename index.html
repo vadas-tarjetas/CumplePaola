@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cumple 53 · Paola Chalup</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa:      #c0536a;
+  --rosa-l:    #f0a0b4;
+  --rosa-dark: #7a2038;
+  --dorado:    #c8903a;
+  --dorado-l:  #f0c070;
+  --crema:     #fdf6ee;
+  --blanco:    rgba(255,255,255,0.93);
+  --oscuro:    #2a1020;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lora',serif;font-size:18px;background:var(--oscuro);color:#333;overflow-x:hidden;text-align:center;}
+
+/* SOBRE */
+#sobre-screen{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#3a0a20 0%,#2a1020 60%,#150810 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s ease,transform .9s ease;}
+#sobre-screen.cerrar{opacity:0;transform:scale(1.05);pointer-events:none;}
+#sobre-particles{position:absolute;inset:0;pointer-events:none;}
+.sobre-wrap{position:relative;display:flex;flex-direction:column;align-items:center;animation:sobreFloat 3s ease-in-out infinite;}
+@keyframes sobreFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.sobre-svg{width:min(280px,72vw);filter:drop-shadow(0 20px 40px rgba(192,83,106,0.4));}
+.sobre-titulo{font-family:'Great Vibes',cursive;font-size:clamp(2rem,8vw,2.8rem);color:var(--rosa-l);text-shadow:0 0 20px rgba(192,83,106,0.5);margin-top:24px;line-height:1.2;}
+.sobre-sub{font-size:.72rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(253,246,238,.6);margin-top:8px;font-family:'Cinzel',serif;}
+.btn-abrir{margin-top:32px;padding:16px 44px;background:linear-gradient(135deg,var(--rosa-l),var(--rosa));color:white;border:none;border-radius:50px;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.18em;cursor:pointer;box-shadow:0 8px 28px rgba(192,83,106,.5);transition:transform .2s;animation:pulseBtn 2s ease-in-out infinite;}
+.btn-abrir:hover{transform:translateY(-3px) scale(1.04);}
+@keyframes pulseBtn{0%,100%{box-shadow:0 8px 28px rgba(192,83,106,.5);}50%{box-shadow:0 8px 40px rgba(192,83,106,.8),0 0 0 8px rgba(192,83,106,.1);}}
+
+/* NAV */
+#nav-float{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:990;display:none;background:rgba(42,16,32,0.93);backdrop-filter:blur(16px);border:1px solid rgba(192,83,106,0.4);border-radius:50px;padding:8px 16px;gap:4px;box-shadow:0 8px 32px rgba(0,0,0,0.5);align-items:center;}
+#nav-float.visible{display:flex;}
+.nav-btn{width:36px;height:36px;border-radius:50%;background:transparent;border:none;color:rgba(240,160,180,0.6);font-size:1rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;}
+.nav-btn:hover,.nav-btn.active{color:var(--rosa-l);background:rgba(192,83,106,0.2);}
+.nav-sep{width:1px;height:20px;background:rgba(192,83,106,0.25);margin:0 2px;}
+
+/* MAIN */
+#main-content{display:none;}
+
+/* SECCIONES */
+.sec{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 100px;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat;}
+.sec::after{content:'';position:absolute;inset:0;background:rgba(20,8,16,0.28);pointer-events:none;z-index:1;}
+.sec-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;}
+
+/* BURBUJAS */
+.burbuja{background:var(--blanco);backdrop-filter:blur(14px);border-radius:36px;padding:36px 28px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,0.3),0 0 0 1px rgba(255,255,255,0.4) inset;border:2px solid rgba(192,83,106,0.35);}
+.burbuja-rosa{background:linear-gradient(145deg,rgba(122,32,56,0.93),rgba(192,83,106,0.88));color:#fdf6ee;border-color:var(--rosa-l);}
+.burbuja-crema{background:linear-gradient(145deg,rgba(253,246,238,0.97),rgba(255,255,255,0.93));border-color:var(--dorado);}
+
+/* TIPOGRAFÍA */
+.nombre{font-family:'Great Vibes',cursive;font-size:clamp(3.8rem,14vw,6rem);color:var(--rosa-l);line-height:1.1;text-shadow:0 0 30px rgba(192,83,106,0.5),2px 2px 0 rgba(0,0,0,0.2);}
+.subtitulo{font-family:'Lora',serif;font-size:clamp(.82rem,3vw,1rem);letter-spacing:.3em;text-transform:uppercase;font-weight:600;}
+.cita{font-family:'Lora',serif;font-style:italic;font-size:clamp(1.1rem,4vw,1.35rem);line-height:1.8;font-weight:400;}
+.titulo-sec{font-family:'Cinzel',serif;font-size:clamp(1.1rem,4vw,1.5rem);color:var(--rosa-dark);letter-spacing:.1em;}
+.ornline{display:flex;align-items:center;gap:12px;margin:14px 0;}
+.ornline::before,.ornline::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dorado),transparent);}
+.ornline-inv::before,.ornline-inv::after{background:linear-gradient(to right,transparent,var(--rosa-l),transparent);}
+
+/* BOTONES */
+.btn{display:inline-block;padding:13px 30px;border-radius:50px;border:none;font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.12em;cursor:pointer;transition:transform .25s,box-shadow .25s;text-decoration:none;}
+.btn:hover{transform:translateY(-3px);}
+.btn-rosa{background:linear-gradient(135deg,var(--rosa-l),var(--rosa));color:white;box-shadow:0 6px 20px rgba(192,83,106,.4);}
+.btn-oscuro{background:linear-gradient(135deg,var(--rosa-dark),var(--oscuro));color:var(--rosa-l);box-shadow:0 6px 20px rgba(42,16,32,.5);}
+.btn-mapa{background:transparent;border:2px solid var(--dorado);color:var(--rosa-dark);padding:9px 20px;font-size:.65rem;}
+.btn-wa{background:linear-gradient(135deg,#25d366,#128c7e);color:white;width:100%;box-shadow:0 6px 20px rgba(37,211,102,.35);}
+
+/* MÚSICA */
+#musicBtn{position:fixed;top:16px;right:16px;z-index:998;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rosa),var(--rosa-dark));border:2px solid var(--dorado-l);box-shadow:0 4px 20px rgba(192,83,106,.4);cursor:pointer;display:none;align-items:center;justify-content:center;transition:transform .3s;}
+#musicBtn.visible{display:flex;}
+#musicBtn:hover{transform:scale(1.12);}
+.bar-wrap{display:flex;gap:3px;align-items:flex-end;height:20px;}
+.mbar{width:4px;border-radius:2px;background:var(--crema);animation:mbp .9s ease-in-out infinite;}
+.mbar:nth-child(1){height:8px;animation-delay:0s}.mbar:nth-child(2){height:16px;animation-delay:.15s}.mbar:nth-child(3){height:10px;animation-delay:.3s}.mbar:nth-child(4){height:14px;animation-delay:.08s}.mbar:nth-child(5){height:6px;animation-delay:.22s}
+#musicBtn.paused .mbar{animation-play-state:paused;opacity:.5;}
+@keyframes mbp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
+
+/* COUNTDOWN */
+.cd-wrap{display:flex;justify-content:center;gap:10px;margin:18px 0;flex-wrap:wrap;}
+.cd-box{background:linear-gradient(145deg,#fff,#fdf6ee);border-radius:20px;padding:16px 12px 10px;min-width:72px;box-shadow:0 8px 24px rgba(192,83,106,0.15),0 2px 0 rgba(192,83,106,0.2) inset;}
+.cd-num{display:block;font-family:'Cinzel',serif;font-size:2.1rem;color:var(--rosa-dark);line-height:1;transition:transform .15s;}
+.cd-num.tick{transform:scale(1.18);}
+.cd-lbl{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado);margin-top:5px;font-weight:700;font-family:'Cinzel',serif;}
+
+/* PLAN */
+.plan-item{display:flex;align-items:flex-start;gap:14px;text-align:left;padding:14px 0;border-bottom:1px solid rgba(192,83,106,0.12);}
+.plan-item:last-child{border-bottom:none;}
+.plan-num{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--rosa);font-weight:700;min-width:28px;line-height:1.3;}
+.plan-texto{font-size:1.08rem;line-height:1.5;color:#444;padding-top:2px;}
+
+/* FOTO FRAME */
+.foto-frame{position:relative;display:inline-block;margin:20px 0 16px;}
+.foto-frame img{width:min(220px,62vw);border-radius:14px;display:block;box-shadow:0 20px 50px rgba(0,0,0,0.5);object-fit:cover;object-position:center top;}
+.foto-border{position:absolute;inset:-12px;border:2px solid var(--dorado);border-radius:22px;pointer-events:none;}
+.foto-shimmer{position:absolute;inset:-12px;border-radius:22px;background:linear-gradient(45deg,transparent 30%,rgba(192,83,106,0.25) 50%,transparent 70%);background-size:200% 200%;animation:shimmer 3s ease-in-out infinite;pointer-events:none;}
+@keyframes shimmer{0%{background-position:200% 200%;}100%{background-position:-200% -200%;}}
+.fc{position:absolute;width:28px;height:28px;border-color:var(--rosa-l);border-style:solid;}
+.fc-tl{top:-14px;left:-14px;border-width:3px 0 0 3px;border-radius:4px 0 0 0;}
+.fc-tr{top:-14px;right:-14px;border-width:3px 3px 0 0;border-radius:0 4px 0 0;}
+.fc-bl{bottom:-14px;left:-14px;border-width:0 0 3px 3px;border-radius:0 0 0 4px;}
+.fc-br{bottom:-14px;right:-14px;border-width:0 3px 3px 0;border-radius:0 0 4px 0;}
+
+/* PORTADA */
+.portada-glow{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(192,83,106,0.45) 0%,transparent 70%);animation:glowPulse 4s ease-in-out infinite;}
+@keyframes glowPulse{0%,100%{opacity:.6;}50%{opacity:1;}}
+.portada-53{font-family:'Cinzel',serif;font-size:clamp(4.5rem,20vw,8rem);color:transparent;background:linear-gradient(135deg,var(--rosa-l),#fff5f0,var(--rosa));-webkit-background-clip:text;background-clip:text;line-height:1;filter:drop-shadow(0 4px 20px rgba(192,83,106,0.5));animation:num53 3s ease-in-out infinite;}
+@keyframes num53{0%,100%{filter:drop-shadow(0 4px 20px rgba(192,83,106,0.5));}50%{filter:drop-shadow(0 4px 35px rgba(192,83,106,0.9));}}
+
+/* GALERÍA */
+.galeria-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:440px;margin-top:20px;}
+.galeria-item{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;border:2px solid rgba(192,83,106,0.35);box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;}
+.galeria-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
+.galeria-item:hover img{transform:scale(1.08);}
+.galeria-item.grande{grid-column:1/-1;aspect-ratio:4/3;}
+.galeria-item.grande img{object-position:center top;}
+.galeria-placeholder{width:100%;height:100%;background:linear-gradient(135deg,rgba(122,32,56,.6),rgba(192,83,106,.4));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(240,160,180,.6);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;}
+.galeria-placeholder span{font-size:2rem;}
+.galeria-overlay{position:absolute;inset:0;background:rgba(192,83,106,0);display:flex;align-items:center;justify-content:center;transition:background .3s;}
+.galeria-item:hover .galeria-overlay{background:rgba(192,83,106,0.12);}
+.galeria-zoom-icon{font-size:1.8rem;opacity:0;transform:scale(0.5);transition:all .3s;}
+.galeria-item:hover .galeria-zoom-icon{opacity:1;transform:scale(1);}
+
+/* LIGHTBOX */
+#lightbox{display:none;position:fixed;inset:0;z-index:9998;background:rgba(10,4,8,0.97);align-items:center;justify-content:center;flex-direction:column;}
+#lightbox.open{display:flex;animation:lbFade .3s ease;}
+@keyframes lbFade{from{opacity:0;}to{opacity:1;}}
+#lb-img{max-width:90vw;max-height:80vh;border-radius:16px;border:2px solid rgba(192,83,106,0.4);animation:lbZoom .3s cubic-bezier(.34,1.56,.64,1);}
+@keyframes lbZoom{from{transform:scale(0.85);}to{transform:scale(1);}}
+#lb-close{position:absolute;top:16px;right:20px;background:rgba(192,83,106,0.15);border:1px solid rgba(192,83,106,0.4);color:var(--rosa-l);font-size:1.5rem;width:44px;height:44px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+#lb-close:hover{background:rgba(192,83,106,0.3);transform:scale(1.1);}
+#lb-caption{font-family:'Great Vibes',cursive;font-size:1.5rem;color:var(--rosa-l);margin-top:16px;}
+
+/* RSVP */
+.rsvp-wrap{background:linear-gradient(145deg,rgba(42,16,32,0.96),rgba(60,20,40,0.96));border:2px solid rgba(192,83,106,0.4);border-radius:36px;padding:36px 28px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,0.5);position:relative;overflow:hidden;}
+.rsvp-wrap::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 50% 0%,rgba(192,83,106,0.07),transparent 60%);pointer-events:none;}
+.rsvp-input{width:100%;padding:15px 20px;margin:7px 0;border-radius:20px;border:1.5px solid rgba(192,83,106,0.25);background:rgba(255,255,255,0.07);font-family:'Lora',serif;font-size:1.1rem;color:#f0dde4;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;}
+.rsvp-input::placeholder{color:rgba(240,180,190,.4);}
+.rsvp-input:focus{border-color:var(--rosa);background:rgba(255,255,255,0.11);box-shadow:0 0 0 3px rgba(192,83,106,0.13);}
+.rsvp-label{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;color:var(--rosa-l);text-align:left;display:block;margin:10px 0 3px 4px;opacity:.85;}
+
+/* CANVAS */
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:9998;width:100%;height:100%;display:none;}
+#sparkle-canvas{position:fixed;inset:0;pointer-events:none;z-index:997;width:100%;height:100%;}
+
+/* FADE */
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s ease;}
+.fade-up.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:400px){.burbuja{padding:24px 16px;}.cd-num{font-size:1.7rem;}}
+</style>
+</head>
+<body>
+
+<canvas id="sparkle-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="">
+  <div id="lb-caption">Paola Chalup ♡ 53</div>
+</div>
+
+<!-- SOBRE -->
+<div id="sobre-screen">
+  <canvas id="sobre-particles"></canvas>
+  <div class="sobre-wrap">
+    <svg class="sobre-svg" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="lineas" patternUnits="userSpaceOnUse" width="20" height="20">
+          <rect width="20" height="20" fill="#fdf0f3"/>
+          <line x1="0" y1="10" x2="20" y2="10" stroke="rgba(192,83,106,0.15)" stroke-width="0.5"/>
+          <line x1="10" y1="0" x2="10" y2="20" stroke="rgba(192,83,106,0.15)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <ellipse cx="140" cy="195" rx="115" ry="7" fill="rgba(0,0,0,0.2)"/>
+      <rect x="10" y="60" width="260" height="130" rx="10" fill="url(#lineas)" stroke="#c0536a" stroke-width="2.5"/>
+      <line x1="10" y1="60" x2="140" y2="140" stroke="#c0536a" stroke-width="1" opacity="0.3"/>
+      <line x1="270" y1="60" x2="140" y2="140" stroke="#c0536a" stroke-width="1" opacity="0.3"/>
+      <line x1="10" y1="190" x2="140" y2="140" stroke="#c0536a" stroke-width="1" opacity="0.3"/>
+      <line x1="270" y1="190" x2="140" y2="140" stroke="#c0536a" stroke-width="1" opacity="0.3"/>
+      <circle cx="140" cy="140" r="22" fill="#7a2038" stroke="#c0536a" stroke-width="2"/>
+      <text x="140" y="146" text-anchor="middle" fill="#f0a0b4" font-size="13" font-family="Georgia,serif">53</text>
+      <g id="sobre-flap" style="transform-origin:140px 60px;">
+        <path d="M10,60 L140,132 L270,60 Z" fill="#f9c4ce" stroke="#c0536a" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <text x="22" y="78" fill="#c0536a" font-size="11" opacity="0.6">♡</text>
+      <text x="252" y="78" fill="#c0536a" font-size="11" opacity="0.6">♡</text>
+      <text x="22" y="184" fill="#c0536a" font-size="11" opacity="0.6">♡</text>
+      <text x="252" y="184" fill="#c0536a" font-size="11" opacity="0.6">♡</text>
+    </svg>
+    <p class="sobre-titulo">Paola Chalup</p>
+    <p class="sobre-sub">♡ &nbsp; mi cumpleaños 53 &nbsp; ♡</p>
+    <button class="btn-abrir" onclick="abrirInvitacion()">✉ &nbsp; ABRIR INVITACIÓN</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-content">
+
+<button id="musicBtn" class="paused" onclick="toggleMusic()" title="Música">
+  <div class="bar-wrap">
+    <div class="mbar"></div><div class="mbar"></div><div class="mbar"></div>
+    <div class="mbar"></div><div class="mbar"></div>
+  </div>
+</button>
+
+<nav id="nav-float">
+  <button class="nav-btn" onclick="navTo(0)" title="Inicio">🏠</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="navTo(1)" title="Cuenta regresiva">⏳</button>
+  <button class="nav-btn" onclick="navTo(2)" title="El plan">🎯</button>
+  <button class="nav-btn" onclick="navTo(3)" title="Dónde">📍</button>
+  <div class="nav-sep"></div>
+  <button class="nav-btn" onclick="navTo(4)" title="Fotos">📸</button>
+  <button class="nav-btn" onclick="navTo(5)" title="Confirmar">💌</button>
+</nav>
+
+<!-- S1 · PORTADA -->
+<section class="sec" id="sec-0" style="background:linear-gradient(160deg,#3a0a20 0%,#5a1530 40%,#2a1020 100%);min-height:100svh;">
+  <div class="portada-glow"></div>
+  <div class="sec-content fade-up">
+    <p class="subtitulo" style="color:rgba(253,246,238,.7);margin-bottom:10px;letter-spacing:.5em;">♡ &nbsp; TE INVITO A &nbsp; ♡</p>
+    <div class="portada-53">53</div>
+    <div class="foto-frame" style="margin:12px 0 16px;">
+      <img src="portada.jpg" alt="Paola Chalup" onerror="this.parentElement.style.display='none'">
+      <div class="foto-border"></div>
+      <div class="foto-shimmer"></div>
+      <div class="fc fc-tl"></div><div class="fc fc-tr"></div>
+      <div class="fc fc-bl"></div><div class="fc fc-br"></div>
+    </div>
+    <h1 class="nombre">Paola<br>Chalup</h1>
+    <div class="ornline" style="max-width:320px;width:90%;margin:14px auto;">
+      <span style="color:var(--dorado);">♡</span>
+      <span class="subtitulo" style="color:var(--dorado);font-size:.9rem;">MI CUMPLEAÑOS</span>
+      <span style="color:var(--dorado);">♡</span>
+    </div>
+    <button id="playBtn" class="btn btn-rosa" onclick="toggleMusic()" style="margin-top:8px;">🎵 &nbsp;Reproducir Música</button>
+  </div>
+</section>
+
+<!-- S2 · CUENTA REGRESIVA -->
+<section class="sec" id="sec-1" style="background:linear-gradient(180deg,#2a1020,#3d1528);min-height:auto;padding:70px 24px 100px;">
+  <div class="sec-content fade-up">
+    <div class="burbuja burbuja-crema" style="max-width:420px;">
+      <p style="font-size:2rem;margin-bottom:4px;">🎂</p>
+      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1rem,4vw,1.3rem);color:var(--rosa-dark);letter-spacing:.12em;margin-bottom:4px;">FALTAN PARA MI CUMPLE</h2>
+      <p style="font-family:'Lora',serif;font-style:italic;color:var(--rosa);font-size:.95rem;margin-bottom:16px;">Miércoles 8 de Abril · 18:00 hs</p>
+      <div class="cd-wrap" id="cd-cumple"></div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 · FRASE -->
+<section class="sec" style="background:linear-gradient(135deg,#5a1530 0%,#3a0a20 50%,#2a1020 100%);min-height:auto;padding:70px 24px 100px;">
+  <div class="sec-content fade-up">
+    <div class="burbuja burbuja-rosa" style="max-width:420px;">
+      <div style="font-size:2rem;margin-bottom:12px;">🎉</div>
+      <p class="cita" style="color:#fdf6ee;">"Es mi cumple y quiero compartir una tarde diferente y divertida, llena de charlas, risas y juegos."</p>
+      <div class="ornline ornline-inv" style="margin:16px 0 0;">
+        <span style="color:var(--rosa-l);">♡</span>
+        <span style="font-size:.65rem;letter-spacing:.35em;color:var(--rosa-l);text-transform:uppercase;font-family:'Cinzel',serif;">Paola Chalup</span>
+        <span style="color:var(--rosa-l);">♡</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 · EL PLAN -->
+<section class="sec" id="sec-2" style="background:linear-gradient(180deg,#2a1020,#3d1528);min-height:auto;padding:70px 24px 100px;">
+  <div class="sec-content fade-up">
+    <div class="burbuja burbuja-crema" style="max-width:440px;">
+      <p style="font-size:1.8rem;margin-bottom:6px;">🎯</p>
+      <h3 class="titulo-sec" style="margin-bottom:6px;">El Plan es...</h3>
+      <p style="font-family:'Lora',serif;font-style:italic;color:var(--rosa);font-size:.95rem;margin-bottom:16px;">Te propongo festejemos con buena energía y mucha alegría</p>
+      <div class="ornline"><span style="color:var(--dorado);">♡</span></div>
+      <div style="margin-top:8px;">
+        <div class="plan-item">
+          <div class="plan-num">1</div>
+          <div class="plan-texto">Pasarla bien 🥳</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-num">2</div>
+          <div class="plan-texto">Comer rico 🍰</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-num">3</div>
+          <div class="plan-texto">Participar de los juegos 🎲</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-num">4</div>
+          <div class="plan-texto">¡Que te diviertas! 🎊</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 · DÓNDE Y CUÁNDO -->
+<section class="sec" id="sec-3" style="background:linear-gradient(160deg,#5a1530,#3a0a20,#2a1020);min-height:auto;padding:70px 24px 100px;">
+  <div class="sec-content fade-up">
+    <div class="burbuja" style="max-width:400px;">
+      <p style="font-size:1.8rem;margin-bottom:8px;">📅</p>
+      <h3 class="titulo-sec" style="margin-bottom:16px;">¿Cuándo y Dónde?</h3>
+      <div class="ornline"><span style="color:var(--dorado);">♡</span></div>
+      <div style="margin:16px 0;text-align:center;">
+        <p style="font-family:'Cinzel',serif;font-size:1.2rem;color:var(--rosa-dark);font-weight:600;letter-spacing:.1em;">MIÉRCOLES 8 DE ABRIL</p>
+        <p style="font-size:2rem;font-family:'Cinzel',serif;color:var(--rosa);margin:4px 0;">18:00 hs</p>
+      </div>
+      <div class="ornline"><span style="color:var(--dorado);">♡</span></div>
+      <div style="margin-top:16px;text-align:center;">
+        <p style="font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.18em;color:var(--rosa-dark);margin-bottom:6px;">📍 DIRECCIÓN</p>
+        <p style="font-size:1.15rem;color:#555;font-weight:600;">Delfín Gallo N° 759</p>
+        <p style="font-size:.95rem;color:#888;margin-top:4px;">San Miguel de Tucumán</p>
+      </div>
+      <a href="https://maps.google.com/?q=Delfin+Gallo+759+San+Miguel+de+Tucuman" target="_blank" class="btn btn-mapa" style="margin-top:20px;display:inline-block;">🗺 &nbsp;Cómo llegar</a>
+    </div>
+  </div>
+</section>
+
+<!-- S6 · GALERÍA -->
+<section class="sec" id="sec-4" style="background:linear-gradient(180deg,#2a1020,#3d1528);min-height:auto;padding:70px 24px 100px;">
+  <div class="sec-content fade-up">
+    <p class="subtitulo" style="color:var(--dorado);font-size:1.1rem;letter-spacing:.45em;margin-bottom:4px;">♡ &nbsp; RECUERDOS &nbsp; ♡</p>
+    <h2 style="font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,10vw,4.2rem);color:var(--rosa-l);text-shadow:0 0 20px rgba(192,83,106,.4);margin-bottom:4px;">Paola</h2>
+    <div class="ornline" style="max-width:300px;width:85%;margin:8px auto 0;"><span style="color:var(--dorado);">♡</span></div>
+    <div class="galeria-grid">
+      <div class="galeria-item grande" onclick="openLightbox('portada.jpg','Paola Chalup ♡ 53')">
+        <img src="portada.jpg" alt="Paola" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="galeria-placeholder" style="display:none;"><span>📸</span>foto 1</div>
+        <div class="galeria-overlay"><span class="galeria-zoom-icon">🔍</span></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox('foto2.jpg','Paola ♡')">
+        <img src="foto2.jpg" alt="Paola" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="galeria-placeholder"><span>📸</span>foto 2</div>
+        <div class="galeria-overlay"><span class="galeria-zoom-icon">🔍</span></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox('foto3.jpg','Paola ♡')">
+        <img src="foto3.jpg" alt="Paola" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="galeria-placeholder"><span>📸</span>foto 3</div>
+        <div class="galeria-overlay"><span class="galeria-zoom-icon">🔍</span></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox('foto4.jpg','Paola ♡')">
+        <img src="foto4.jpg" alt="Paola" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="galeria-placeholder"><span>📸</span>foto 4</div>
+        <div class="galeria-overlay"><span class="galeria-zoom-icon">🔍</span></div>
+      </div>
+      <div class="galeria-item" onclick="openLightbox('foto5.jpg','Paola ♡')">
+        <img src="foto5.jpg" alt="Paola" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="galeria-placeholder"><span>📸</span>foto 5</div>
+        <div class="galeria-overlay"><span class="galeria-zoom-icon">🔍</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 · IMPORTANTE -->
+<section class="sec" style="background:linear-gradient(180deg,#3d1528,#2a1020);min-height:auto;padding:60px 24px 100px;">
+  <div class="sec-content fade-up">
+    <div class="burbuja burbuja-rosa" style="max-width:420px;">
+      <p style="font-size:1.8rem;margin-bottom:8px;">⚠️</p>
+      <h3 style="font-family:'Cinzel',serif;font-size:clamp(.9rem,3.5vw,1.2rem);color:var(--crema);letter-spacing:.2em;margin-bottom:12px;">¡IMPORTANTE!</h3>
+      <div class="ornline ornline-inv"><span style="color:var(--rosa-l);">♡</span></div>
+      <p class="cita" style="color:#fdf6ee;margin-top:12px;">"Necesito que confirmes tu asistencia… ¡y nada de cancelar! Es importante para mí contar con tu presencia."</p>
+      <p style="font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.15em;color:var(--rosa-l);margin-top:16px;opacity:.85;">Miércoles 8 de Abril 🗓️</p>
+    </div>
+  </div>
+</section>
+
+<!-- S8 · REGALO -->
+<section class="sec" style="background:linear-gradient(180deg,#2a1020,#3d1528);min-height:auto;padding:60px 24px 100px;">
+  <div class="sec-content fade-up">
+    <div class="burbuja" style="max-width:420px;">
+      <div style="font-size:2rem;margin-bottom:10px;">🎁</div>
+      <h3 class="titulo-sec" style="margin-bottom:12px;">Obsequio Digital</h3>
+      <div class="ornline"><span style="color:var(--dorado);">♡</span></div>
+      <p style="font-size:1.08rem;color:#555;margin-bottom:16px;line-height:1.5;">Para quienes deseen hacerme un regalo a través de cuenta digital:</p>
+      <button onclick="copiarAlias()" class="btn btn-oscuro">📋 &nbsp;Copiar Alias</button>
+      <p id="alias-msg" style="display:none;margin-top:12px;color:var(--rosa);font-size:1.1rem;font-weight:600;">✅ ¡Copiado al portapapeles!</p>
+    </div>
+  </div>
+</section>
+
+<!-- S9 · RSVP -->
+<section class="sec" id="sec-5" style="background:linear-gradient(180deg,#3d1528,#2a1020);min-height:auto;padding:70px 24px 100px;">
+  <div class="sec-content fade-up">
+    <div class="rsvp-wrap">
+      <div style="font-size:1.6rem;margin-bottom:8px;">💌</div>
+      <h3 style="font-family:'Cinzel',serif;font-size:clamp(.95rem,4vw,1.3rem);color:var(--rosa-l);letter-spacing:.12em;margin-bottom:4px;">¿Me acompañás?</h3>
+      <div class="ornline ornline-inv" style="margin:10px 0 16px;"><span style="color:var(--rosa-l);">♡</span></div>
+      <p style="font-size:1.05rem;color:rgba(240,220,225,.7);margin-bottom:20px;line-height:1.5;">Confirmá tu asistencia por WhatsApp 💜</p>
+      <label class="rsvp-label">👤 Tu nombre completo</label>
+      <input type="text" id="rsvp-nombre" class="rsvp-input" placeholder="Apellido y Nombre">
+      <label class="rsvp-label">🍽️ Dieta especial</label>
+      <input type="text" id="rsvp-dieta" class="rsvp-input" placeholder="Celíaco, Vegano... (opcional)">
+      <label class="rsvp-label">💌 Un mensaje para Paola</label>
+      <textarea id="rsvp-mensaje" class="rsvp-input" rows="2" placeholder="Escribile algo lindo... ♡" style="resize:none;"></textarea>
+      <button onclick="enviarRSVP()" class="btn btn-wa" style="margin-top:18px;font-size:1.1rem;padding:18px;">📲 &nbsp;Confirmar por WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- S10 · FOOTER -->
+<section class="sec" style="background:linear-gradient(160deg,#5a1530,#3a0a20);min-height:65vh;">
+  <div class="sec-content fade-up">
+    <p style="font-size:1.8rem;margin-bottom:8px;">🎉</p>
+    <h2 class="nombre" style="font-size:clamp(3rem,14vw,5.5rem);">¡Te espero!</h2>
+    <div class="ornline" style="max-width:280px;width:80%;margin:16px auto;"><span style="color:var(--dorado);">♡</span></div>
+    <p class="subtitulo" style="color:rgba(253,246,238,.75);font-size:.92rem;letter-spacing:.4em;">CON CARIÑO · PAOLA</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* PARTÍCULAS SOBRE */
+(function(){
+  const c=document.getElementById('sobre-particles'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function sz(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  sz();window.addEventListener('resize',sz);
+  const G=['♡','✦','·','⋆','✺','◇'],C=['#c0536a','#f0a0b4','#fdf0f3','#f0c070','#c8903a'];
+  function mk(){return{x:Math.random()*W,y:H+50,sz:Math.random()*9+3,a:0,aT:Math.random()*.3+.05,vx:(Math.random()-.5)*.25,vy:-Math.random()*.3-.08,g:G[~~(Math.random()*G.length)],c:C[~~(Math.random()*C.length)],r:Math.random()*Math.PI*2,rv:(Math.random()-.5)*.008};}
+  for(let i=0;i<55;i++){const p=mk();p.y=Math.random()*H;p.a=Math.random()*.2;pts.push(p);}
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;p.r+=p.rv;if(p.a<p.aT)p.a+=.002;if(p.y<-30)Object.assign(p,mk());ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=p.a;ctx.fillStyle=p.c;ctx.font=`${p.sz}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.g,0,0);ctx.restore();}
+    requestAnimationFrame(loop);
+  })();
+  const flap=document.getElementById('sobre-flap');
+  let flapAngle=0,dir=1;
+  (function animFlap(){flapAngle+=dir*.4;if(flapAngle>18||flapAngle<0)dir*=-1;flap.style.transform=`rotateX(${flapAngle}deg)`;requestAnimationFrame(animFlap);})();
+})();
+
+/* CONFETTI */
+function launchConfetti(){
+  const cvs=document.getElementById('confetti-canvas');
+  cvs.style.display='block';cvs.width=window.innerWidth;cvs.height=window.innerHeight;
+  const ctx=cvs.getContext('2d'),pieces=[];
+  const colors=['#f0a0b4','#c0536a','#7a2038','#f0c070','#fff','#fdf0f3','#c8903a'];
+  const glyphs=['♡','✦','⋆','◇','✺'];
+  for(let i=0;i<120;i++){pieces.push({x:Math.random()*cvs.width,y:-20-Math.random()*200,w:Math.random()*10+4,h:Math.random()*6+3,color:colors[~~(Math.random()*colors.length)],glyph:Math.random()>.5?glyphs[~~(Math.random()*glyphs.length)]:null,vx:(Math.random()-.5)*4,vy:Math.random()*3+1.5,vr:(Math.random()-.5)*.12,rot:Math.random()*Math.PI*2,alpha:1});}
+  let frame=0;
+  (function draw(){
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    for(const p of pieces){p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;if(frame>90)p.alpha-=0.012;ctx.save();ctx.globalAlpha=Math.max(0,p.alpha);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;if(p.glyph){ctx.font=`${p.w*2}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.glyph,0,0);}else{ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);}ctx.restore();}
+    frame++;if(frame<160)requestAnimationFrame(draw);else{ctx.clearRect(0,0,cvs.width,cvs.height);cvs.style.display='none';}
+  })();
+}
+
+/* SPARKLE */
+(function(){
+  const cvs=document.getElementById('sparkle-canvas');
+  cvs.width=window.innerWidth;cvs.height=window.innerHeight;
+  window.addEventListener('resize',()=>{cvs.width=window.innerWidth;cvs.height=window.innerHeight;});
+  const ctx=cvs.getContext('2d'),sparks=[];
+  const G=['♡','✦','⋆','✺','◇','·'],C=['#f0a0b4','#c0536a','#f0c070','#fff','#fdf0f3'];
+  function addSparks(x,y){for(let i=0;i<8;i++){const ang=Math.random()*Math.PI*2,spd=Math.random()*2.5+0.8;sparks.push({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd-1.2,alpha:1,g:G[~~(Math.random()*G.length)],c:C[~~(Math.random()*C.length)],sz:Math.random()*10+8,rot:Math.random()*Math.PI*2,rv:(Math.random()-.5)*.1});}}
+  document.addEventListener('click',e=>{if(e.target.closest('#lightbox,#nav-float,#musicBtn,.btn,.btn-abrir'))return;addSparks(e.clientX,e.clientY);});
+  document.addEventListener('touchstart',e=>{for(const t of e.touches){if(t.target.closest('#lightbox,#nav-float,#musicBtn,.btn,.btn-abrir'))continue;addSparks(t.clientX,t.clientY);}},{passive:true});
+  (function loop(){
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.06;p.rot+=p.rv;p.alpha-=0.028;if(p.alpha<=0){sparks.splice(i,1);continue;}ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.font=`${p.sz}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.g,0,0);ctx.restore();}
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ABRIR */
+function abrirInvitacion(){
+  const s=document.getElementById('sobre-screen'),m=document.getElementById('main-content');
+  s.classList.add('cerrar');
+  setTimeout(()=>{
+    s.style.display='none';m.style.display='block';
+    document.getElementById('musicBtn').classList.add('visible');
+    document.getElementById('nav-float').classList.add('visible');
+    launchConfetti();
+    setTimeout(()=>{document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));const f=document.querySelector('.fade-up');if(f)f.classList.add('in');},100);
+  },820);
+}
+
+/* NAVEGACIÓN */
+const NAV_SECTIONS=['sec-0','sec-1','sec-2','sec-3','sec-4','sec-5'];
+const NAV_LABELS=['Inicio','Cuenta','El plan','Dónde','Fotos','Confirmar'];
+function navTo(idx){const el=document.getElementById(NAV_SECTIONS[idx]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+const navBtns=document.querySelectorAll('.nav-btn');
+function updateNav(){let current=0;NAV_SECTIONS.forEach((id,i)=>{const el=document.getElementById(id);if(el){const r=el.getBoundingClientRect();if(r.top<=window.innerHeight*.5)current=i;}});navBtns.forEach((b,i)=>b.classList.toggle('active',i===current));}
+window.addEventListener('scroll',updateNav,{passive:true});
+
+/* LIGHTBOX */
+function openLightbox(src,caption){const lb=document.getElementById('lightbox');document.getElementById('lb-img').src=src;document.getElementById('lb-caption').textContent=caption;lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLightbox();});
+
+/* PARTÍCULAS MAIN */
+const pC=document.createElement('canvas');
+pC.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
+document.body.prepend(pC);
+const pCtx=pC.getContext('2d');let PW,PH,parts=[];
+function rP(){PW=pC.width=window.innerWidth;PH=pC.height=window.innerHeight;}
+rP();window.addEventListener('resize',rP);
+const GL=['♡','✦','·','⋆','✺','◇'],PC=['#c0536a','#f0a0b4','#fdf0f3','#f0c070','#fff'];
+function mkP(){return{x:Math.random()*PW,y:PH+80,sz:Math.random()*8+3,alpha:0,aT:Math.random()*.28+.04,vx:(Math.random()-.5)*.22,vy:-Math.random()*.32-.07,g:GL[~~(Math.random()*GL.length)],c:PC[~~(Math.random()*PC.length)],rot:Math.random()*Math.PI*2,rv:(Math.random()-.5)*.007};}
+for(let i=0;i<48;i++){const p=mkP();p.y=Math.random()*PH;p.alpha=Math.random()*.2;parts.push(p);}
+(function aP(){pCtx.clearRect(0,0,PW,PH);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;if(p.alpha<p.aT)p.alpha+=.0015;if(p.y<-30)Object.assign(p,mkP());pCtx.save();pCtx.translate(p.x,p.y);pCtx.rotate(p.rot);pCtx.globalAlpha=p.alpha;pCtx.fillStyle=p.c;pCtx.font=`${p.sz}px serif`;pCtx.textAlign='center';pCtx.textBaseline='middle';pCtx.fillText(p.g,0,0);pCtx.restore();}requestAnimationFrame(aP);})();
+
+/* FADE IN */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:.08});
+
+/* COUNTDOWN */
+const CUMPLE=new Date('2026-04-08T18:00:00-03:00');
+const prevVals={};
+function renderCD(target,id){
+  const el=document.getElementById(id);if(!el)return;
+  const diff=target-new Date();
+  if(diff<=0){el.innerHTML=`<div style="font-family:'Great Vibes',cursive;font-size:1.8rem;color:var(--rosa-dark);">¡Hoy es el gran día! 🎂</div>`;return;}
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  const vals=[d,h,m,s],labels=['Días','Hs','Min','Seg'];
+  if(!prevVals[id])prevVals[id]=[-1,-1,-1,-1];
+  el.innerHTML=vals.map((v,i)=>`<div class="cd-box"><span class="cd-num" id="${id}-n${i}">${String(v).padStart(2,'0')}</span><span class="cd-lbl">${labels[i]}</span></div>`).join('');
+  vals.forEach((v,i)=>{if(v!==prevVals[id][i]){const e2=document.getElementById(`${id}-n${i}`);if(e2){e2.classList.add('tick');setTimeout(()=>e2.classList.remove('tick'),250);}prevVals[id][i]=v;}});
+}
+(function tick(){renderCD(CUMPLE,'cd-cumple');setTimeout(tick,1000);})();
+
+/* MÚSICA */
+const audioEl=document.createElement('audio');
+audioEl.src='musica.mp3';audioEl.loop=true;document.body.appendChild(audioEl);
+let playing=false;
+function toggleMusic(){
+  const btn=document.getElementById('musicBtn'),pb=document.getElementById('playBtn');
+  if(audioEl.paused){audioEl.play().then(()=>{btn.classList.remove('paused');if(pb)pb.textContent='⏸ Pausar';playing=true;}).catch(()=>{});}
+  else{audioEl.pause();btn.classList.add('paused');if(pb)pb.textContent='🎵 Reproducir Música';playing=false;}
+}
+
+/* WHATSAPP */
+function enviarRSVP(){
+  const n=document.getElementById('rsvp-nombre').value.trim();
+  if(!n){alert('Por favor ingresá tu nombre 😊');return;}
+  const d=document.getElementById('rsvp-dieta').value.trim();
+  const msg=document.getElementById('rsvp-mensaje').value.trim();
+  const tel='5493816000000'; // ← REEMPLAZÁ con el número de Paola
+  const texto=`🎉 *Confirmación - Cumple 53 Paola Chalup*%0A%0A👤 *Nombre:* ${encodeURIComponent(n)}%0A🍽️ *Dieta:* ${encodeURIComponent(d||'Sin restricciones')}%0A💌 *Mensaje:* ${encodeURIComponent(msg||'—')}%0A%0A✅ ¡Ahí estaré!`;
+  window.open(`https://wa.me/${tel}?text=${texto}`,'_blank');
+}
+
+/* ALIAS */
+function copiarAlias(){
+  const alias='TU.ALIAS.AQUI'; // ← REEMPLAZÁ con el alias real de Paola
+  navigator.clipboard.writeText(alias).then(()=>{const m=document.getElementById('alias-msg');m.style.display='block';setTimeout(()=>m.style.display='none',3000);}).catch(()=>alert('Alias: '+alias));
+}
+</script>
+</body>
+</html>
